@@ -1,11 +1,14 @@
 # n8n + Railway Baileys WhatsApp automation
 
-The Railway-hosted Baileys service is in `railway-baileys-gateway/`.
+The Railway-hosted Baileys Node.js backend is stored in `railway-baileys-gateway/` as ordinary extracted source files.
 
-Open that folder for the backend source, Railway configuration, environment-variable template, tests, MongoDB seed notes, and the n8n workflow export.
+- **Railway service Root Directory:** `/railway-baileys-gateway`
+- **WhatsApp connection:** Baileys runs directly inside the Node.js backend.
+- **AI and automation:** The single workflow stays in your existing n8n Cloud workspace and uses your Gemini and MongoDB Atlas credentials.
+- **Database:** n8n connects to MongoDB Atlas; the Gateway stores WhatsApp session/auth state on its Railway Volume.
 
-**Railway service Root Directory:** `/railway-baileys-gateway`
+Open `railway-baileys-gateway/README.md` for deployment steps, environment variables, QR connection, API endpoints and security notes.
 
-The `main` branch is not modified by this feature branch. Review and merge the feature branch when ready.
+The n8n workflow export is intentionally not duplicated in this Railway service folder because it is already imported in your n8n Cloud workspace.
 
-Do not commit live API keys, database passwords, WhatsApp authentication state, or QR codes.
+Do not commit live API keys, database passwords, WhatsApp authentication state, QR codes, or `.env` files.
