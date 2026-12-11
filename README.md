@@ -12,7 +12,7 @@ This repository contains the Railway-hosted Baileys Node.js backend at the repos
 ## Deploy from GitHub
 
 1. In Railway, select this repository and the `main` branch (or the branch containing this change).
-2. Set the service **Root Directory** to the repository root (`/`; leave the field at its default/root setting if Railway already uses the repository root).
+2. Leave the service **Root Directory** at its default so Railway builds from the repository root; do not enter a subfolder path.
 3. Add a Railway Volume mounted at `/data`.
 4. Add the environment variables from `.env.example`.
 5. Generate a public HTTPS domain in Railway.
@@ -62,24 +62,19 @@ All routes except `/health` and `/health/ready` require an Authorization bearer 
 Create a session:
 
 ```bash
-curl -X POST "https://YOUR-RAILWAY-DOMAIN/api/v1/sessions" \\
-  -H "Authorization: Bearer YOUR_GATEWAY_API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d '{"business_id":"baloch_web","account_id":"main_whatsapp","business_name":"Baloch Web Services","account_name":"Primary WhatsApp"}'
+curl -X POST "https://YOUR-RAILWAY-DOMAIN/api/v1/sessions" -H "Authorization: Bearer YOUR_GATEWAY_API_KEY" -H "Content-Type: application/json" -d '{"business_id":"baloch_web","account_id":"main_whatsapp","business_name":"Baloch Web Services","account_name":"Primary WhatsApp"}'
 ```
 
 Use the returned `session_id` to start its connection:
 
 ```bash
-curl -X POST "https://YOUR-RAILWAY-DOMAIN/api/v1/sessions/wa_baloch_web_main_whatsapp/connect" \\
-  -H "Authorization: Bearer YOUR_GATEWAY_API_KEY"
+curl -X POST "https://YOUR-RAILWAY-DOMAIN/api/v1/sessions/wa_baloch_web_main_whatsapp/connect" -H "Authorization: Bearer YOUR_GATEWAY_API_KEY"
 ```
 
 Read its QR data URL:
 
 ```bash
-curl "https://YOUR-RAILWAY-DOMAIN/api/v1/sessions/wa_baloch_web_main_whatsapp/qr" \\
-  -H "Authorization: Bearer YOUR_GATEWAY_API_KEY"
+curl "https://YOUR-RAILWAY-DOMAIN/api/v1/sessions/wa_baloch_web_main_whatsapp/qr" -H "Authorization: Bearer YOUR_GATEWAY_API_KEY"
 ```
 
 Scan the QR from WhatsApp → Linked devices → Link a device. The QR endpoint returns a PNG data URL. Each additional WhatsApp number must authorise its own session.
